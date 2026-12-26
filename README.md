@@ -1,3 +1,16 @@
+# Sydney Life Aid · 项目过程与作品集
+
+[项目日志](https://1111ww2.github.io/dengyuxi/) · [静态作品集](https://1111ww2.github.io/portfolio-final/) · [静态版文件快照](https://github.com/1111ww2/dengyuxi/tree/c00b6ca5d626ba794bbb4020228426bf4b4f43dc)
+
+这里记录了 Sydney Life Aid 从项目提案、页面与组件设计，到部署、维护与个人反思的过程。
+
+- [七篇项目日志](./posts) 按阶段记录项目决策与迭代。
+- [原作品集](https://github.com/1111ww2/dengyuxi/tree/c00b6ca5d626ba794bbb4020228426bf4b4f43dc) 保留了四篇早期文章及当时的页面与图片。
+- 当前版本从 Markdown 构建。旧版与新版的提交都已保留。
+
+<details>
+<summary>原始博客模板与构建说明</summary>
+
 # Student Blog Template
 
 This repository is a template for students to create and deploy their own blog using Markdown files.
@@ -43,3 +56,5 @@ This is only needed if you want to test changes before publishing.
 1. Run the build script: `npm run build`
 
 The generated files will be in the `dist` folder. You can launch this using Live Server in VSCode.
+
+</details>
