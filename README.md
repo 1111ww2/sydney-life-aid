@@ -1,6 +1,6 @@
 # Sydney Life Aid · 项目过程与作品集
 
-[项目日志](https://1111ww2.github.io/dengyuxi/) · [静态作品集](https://1111ww2.github.io/portfolio-final/) · [静态版文件快照](https://github.com/1111ww2/dengyuxi/tree/c00b6ca5d626ba794bbb4020228426bf4b4f43dc)
+[项目日志](https://1111ww2.github.io/dengyuxi/) · [早期作品集](https://1111ww2.github.io/dengyuxi/assets/portfolio/) · [静态版文件快照](https://github.com/1111ww2/dengyuxi/tree/c00b6ca5d626ba794bbb4020228426bf4b4f43dc)
 
 这里记录了 Sydney Life Aid 从项目提案、页面与组件设计，到部署、维护与个人反思的过程。
 

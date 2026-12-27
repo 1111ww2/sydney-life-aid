@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Implementation – DDD and ERD | Yuxi Deng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="site-nav"><a class="logo" href="index.html">Sydney Life Aid</a><div class="nav-links"><a href="index.html">Home</a><a class="active" href="index.html#moves">Moves</a><a href="index.html#solution">Solution</a><a href="index.html#about">About</a></div></nav>
+<header class="blog-header">
+  <div class="section-inner">
+    <div>
+      <p class="section-label">Development Blog 4</p>
+      <h1>Database Implementation – DDD and ERD</h1>
+      <p class="lead">How our group worked backwards from wireframes and user flow to design the DDD, ERD, and SQLite database structure for the Medical Help Task Platform.</p>
+    </div>
+  </div>
+</header>
+<main class="blog-body">
+  <article class="article">
+    <h3>Part 1: Working Backwards from Interface to Data</h3>
+<p>That database design should not start directly from code. Instead, it should be worked backwards from wireframes and user flows. Database design needs to support user actions, page changes, and functional implementation.</p>
+<h3>Part 2: Identifying Data, First DDD and ERD</h3>
+<figure><img src="assets/blog-images/4.1.png" alt="Project process diagram"></figure>
+<p>We identified three types of data from the wireframes and user flow: displayed data, input data, and generated data. Displayed data is shown on the page, input data comes from user actions, and generated data is created or updated by the system. Based on this, we organised nine possible data objects.</p>
+<p>Through listing, analysis, and discussion, we selected Task, TaskStep, Place, and PeerExperience as the core data objects. We then used an ERD to clarify the core database structure. The platform mainly supports the “See a doctor in Sydney” pathway through task flow, place selection, and peer experiences.</p>
+<h3>Part 3: Consultation and Iteration</h3>
+<figure><img src="assets/blog-images/4.2.png" alt="Project process diagram"></figure>
+<p>After completing the first DDD and ERD, we found that although the original ERD kept the four core entities, the relationships were still quite conceptual. It was closer to listing the main content than showing real website behaviours such as login, questions, saving places, comments, and likes. Therefore, we asked a CS student to conduct a technical feasibility review.</p>
+<p>The feedback helped us realise that if all objects from the first DDD were implemented as dynamic database tables, it would increase the complexity of models, SQL queries, controller handling, and template rendering. However, if we only kept the four core entities, the website would not fully support community interaction.</p>
+<h3>Part 4: Final DDD and ERD</h3>
+<figure><img src="assets/blog-images/4.3.png" alt="Project process diagram"></figure>
+<p>After the technical feasibility review, we divided the data into core queryable data and supporting / simplified data. The core entities are Task, TaskStep, Place, and PeerExperience. They support task selection, step guidance, place finding, and experience reading. The supporting entities are User, Question, SavedPlace, ExperienceComment, and ExperienceLike. They support login, asking questions, saving places, commenting, replying, and liking. This made the database structure more practical while still supporting the main user pathway.</p>
+<h3>Part 5: Database, Pages, and Implementation</h3>
+<figure><img src="assets/blog-images/4.4.png" alt="Project process diagram"></figure>
+<p>Sydney Life Aid has moved from page design into a working web app implementation. The main content is not hard-coded in HTML. Instead, tasks, places, posts, users, saved places, comments, and likes are stored and read through SQLite.</p>
+<p>src/models/medical.ts implements the DDD and ERD as database tables. src/controllers/medical.ts gets tasks, experiences, comments, and saved data from the model, then passes them to the view. Finally, medical/experiences.html.tmpl uses a template loop and the experience-tile partial to render peer experiences as community post cards.</p>
+<h3>Design Decisions</h3>
+<ol class="decision-list">
+<li>We worked backwards from wireframes and user flow to database design. We first identified what data needed to be stored and read, then kept Task, TaskStep, Place, and PeerExperience to support the core pathway.</li>
+</ol>
+<ol class="decision-list">
+<li>We adjusted the data scope through the technical feasibility review and added supporting entities to connect real page functions. The final structure follows the logic of database → model → controller → template → page, turning the site from static pages into a working web application.</li>
+</ol>
+<h3>Personal Reflection</h3>
+<p>Database design felt more like a design problem than just a technical problem. At first, I thought every piece of page content could become a data table. However, the technical feasibility review reminded us that data structures should support user behaviour, not exist only for completeness. If everything became dynamic, the MVP would become too complex. By separating core data from supporting data, I learned that good database design is not about having more tables, but about improving the core functions.</p>
+<p>These decisions were discussed and finalised together. All diagrams and code implementation were created collaboratively.The iteration from Figure 1 to Figure 3 referenced the user&#x27;s technical feasibility review.</p>
+    <div class="article-nav">
+      <a class="btn" href="blog-3.html">← Previous</a>
+      <a class="btn primary" href="index.html#moves">Back to Moves</a>
+      <a class="btn" href="index.html#moves">Next →</a>
+    </div>
+  </article>
+</main>
+<footer><div class="section-inner"><span>© 2026 Yuxi Deng</span><span>Database Implementation – DDD and ERD</span></div></footer>
+</body>
+</html>
